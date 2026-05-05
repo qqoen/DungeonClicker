@@ -6,10 +6,15 @@ public class MainWindow : MonoBehaviour
 {
     [SerializeField] private Button _enemyButton;
     [SerializeField] private EnemyView _enemyView;
-    [SerializeField] private EnemyDatabase _enemyDb;
     [SerializeField] private GoldBarView _goldBar;
     [SerializeField] private Player _player;
     [SerializeField] private StatsView _statsView;
+    [SerializeField] private ShopView _shopView;
+    [SerializeField] private Slider _energyBar;
+    [SerializeField] private Dungeon _dungeon;
+    [SerializeField] private Image _locationBg;
+    [SerializeField] private LocationsDatabase _locationsDb;
+    [SerializeField] private LocationsListView _locationsList;
 
     private Enemy _enemy;
 
@@ -17,17 +22,42 @@ public class MainWindow : MonoBehaviour
     {
         _goldBar.UpdateGold(_player.Gold);
         InitializeEnemy();
-
         _statsView.UpdateTexts(_player);
-        
-        _enemyButton.onClick.AddListener(() =>
-        {
-            var dmg = _player.GetDamage();
-            _enemy.Hit(dmg);
-            _enemyView.ProcessHit(dmg);
-            _enemyView.SetHp(_enemy.Hp, _enemy.MaxHp);
 
-            //Debug.Log($"enemy hit: {dmg}");
+        _shopView.Initialize(() =>
+        {
+            _goldBar.UpdateGold(_player.Gold);
+            _statsView.UpdateTexts(_player);
+        });
+        
+        _enemyButton.onClick.AddListener(ProcessHit);
+
+        var firstLocation = _locationsDb.Locations.First();
+        _player.TryBuyLocation(firstLocation);
+        _dungeon.Initialize();
+        _locationBg.sprite = _dungeon.GetCurrentBg();
+
+        _locationsList.Initialize(() =>
+        {
+            _locationBg.sprite = _dungeon.GetCurrentBg();
+        });
+    }
+
+    void Update()
+    {
+        UpdateEnergy();
+    }
+
+    private void ProcessHit()
+    {
+        if (_player.CanHit)
+        {
+            var (dmg, isCrit) = _player.GetDamage();
+            _player.ProcessHit();
+
+            _enemy.Hit(dmg);
+            _enemyView.ProcessHit(dmg, isCrit);
+            _enemyView.SetHp(_enemy.Hp, _enemy.MaxHp);
 
             if (_enemy.Hp == 0)
             {
@@ -35,22 +65,19 @@ public class MainWindow : MonoBehaviour
                 _goldBar.UpdateGold(_player.Gold);
                 InitializeEnemy();
             }
-        });
+        }
     }
 
     private void InitializeEnemy()
     {
-        _enemy = GetNextEnemy();
+        _enemy = _dungeon.GetNextEnemy();
         _enemyView.SetImage(_enemy.Sprite);
         _enemyView.SetName(_enemy.Name);
         _enemyView.SetHp(_enemy.Hp, _enemy.MaxHp);
     }
 
-    private Enemy GetNextEnemy()
+    private void UpdateEnergy()
     {
-        var allEnemies = _enemyDb.Enemies.ToList();
-        var randIdx = Random.Range(0, allEnemies.Count);
-
-        return new Enemy(allEnemies[randIdx]);
+        _energyBar.value = _player.Energy / (float)_player.MaxEnergy;
     }
 }

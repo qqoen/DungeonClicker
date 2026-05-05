@@ -12,9 +12,10 @@ public class FlyingText : MonoBehaviour
     private float _elapsed = 0;
     private bool _started = false;
 
-    public void Initialize(string text)
+    public void Initialize(string text, Color color)
     {
         _text.text = text;
+        _text.color = color;
         _started = true;
     }
 

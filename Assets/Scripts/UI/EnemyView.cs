@@ -25,11 +25,11 @@ public class EnemyView : MonoBehaviour
         _enemyHpBar.value = cur / (float)max;
     }
 
-    public void ProcessHit(int damage)
+    public void ProcessHit(int damage, bool isCrit)
     {
-        _clickSfx.pitch = Random.Range(0.9f, 1.1f);
+        _clickSfx.pitch = isCrit ? 0.5f : Random.Range(0.9f, 1.1f);
         _clickSfx.Play();
 
-        _flyingTextSpawner.SpawnText(damage.ToString(), transform);
+        _flyingTextSpawner.SpawnText(damage.ToString(), transform, isCrit ? Color.red : Color.white);
     }
 }

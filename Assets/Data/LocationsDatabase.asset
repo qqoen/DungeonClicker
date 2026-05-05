@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a84757d2ab5fb27488f12bce7a77c919, type: 3}
+  m_Name: LocationsDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::LocationsDatabase
+  _locations:
+  - _id: caves
+    _name: Caves
+    _bg: {fileID: 21300000, guid: d3b15495b5c8dbe41b910e94335e13a3, type: 3}
+    _price: 0
+  - _id: passage
+    _name: Passage
+    _bg: {fileID: 21300000, guid: 1e7e77458d405b544a9a9a1344ba32d2, type: 3}
+    _price: 10
