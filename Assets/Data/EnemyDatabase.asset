@@ -17,11 +17,14 @@ MonoBehaviour:
     _maxHp: 25
     _sprite: {fileID: -1174592617487804335, guid: ee3bc593bd1aae24d94b6e0aeea5df01, type: 3}
     _baseReward: 5
+    _locationId: caves
   - _name: Scorpion
     _maxHp: 50
     _sprite: {fileID: -2428640685358399040, guid: 6a905acf78b63614180c71def68a993e, type: 3}
     _baseReward: 10
+    _locationId: caves
   - _name: Snake
     _maxHp: 100
     _sprite: {fileID: 8016121111556865532, guid: 35aa9f32b23499a4693d59077afb58ef, type: 3}
     _baseReward: 20
+    _locationId: passage

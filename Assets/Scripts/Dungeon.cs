@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using System.Linq;
+using Common;
 
 public class Dungeon : MonoBehaviour
 {
@@ -22,10 +23,13 @@ public class Dungeon : MonoBehaviour
 
     public Enemy GetNextEnemy()
     {
-        var allEnemies = _enemyDb.Enemies.ToList();
-        var randIdx = Random.Range(0, allEnemies.Count);
+        var availableEnemies = _enemyDb.Enemies
+            .Where((enemy) => enemy.LocationId == _currentLocationId)
+            .ToList();
 
-        return new Enemy(allEnemies[randIdx]);
+        var enemy = Rnd.Choose(availableEnemies);
+
+        return new Enemy(enemy);
     }
 
     public Sprite GetCurrentBg()

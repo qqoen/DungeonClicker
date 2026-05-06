@@ -21,7 +21,6 @@ public class MainWindow : MonoBehaviour
     void Start()
     {
         _goldBar.UpdateGold(_player.Gold);
-        InitializeEnemy();
         _statsView.UpdateTexts(_player);
 
         _shopView.Initialize(() =>
@@ -41,6 +40,8 @@ public class MainWindow : MonoBehaviour
         {
             _locationBg.sprite = _dungeon.GetCurrentBg();
         });
+
+        InitializeEnemy();
     }
 
     void Update()
